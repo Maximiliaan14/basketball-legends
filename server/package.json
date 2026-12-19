@@ -1,0 +1,8 @@
+{
+  "name": "basketball-legends",
+  "version": "1.0.0",
+  "description": "Interactive NBA basketball game website with live NBA data",
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

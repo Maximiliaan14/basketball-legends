@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Basketball Legends</title>
+  <meta name="description" content="Basketball Legends — play, manage and follow the NBA with live data." />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="icon" href="/img/ball.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="splash" class="splash">
+    <div class="splash-inner">
+      <div class="splash-ball"></div>
+      <div class="splash-title">BASKETBALL <span>LEGENDS</span></div>
+      <div class="splash-bar"><i></i></div>
+      <div class="splash-tip">Live NBA-data laden…</div>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a href="#/" class="brand" aria-label="Home">
+      <img src="/img/ball.svg" alt="" width="34" height="34" />
+      <span>BASKETBALL<b>LEGENDS</b></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#/" data-route="home">Home</a>
+      <a href="#/modes" data-route="modes">Game Modes</a>
+      <a href="#/teams" data-route="teams">Teams</a>
+      <a href="#/players" data-route="players">Players</a>
+      <a href="#/dashboard" data-route="dashboard">Dashboard</a>
+      <a href="#/play" data-route="play" class="nav-play">Play</a>
+    </nav>
+    <a href="#/profile" class="nav-profile" id="navProfile" aria-label="Profiel"></a>
+    <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="app" class="app"></main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="brand small"><img src="/img/ball.svg" alt="" width="24" height="24" /><span>BASKETBALL<b>LEGENDS</b></span></div>
+      <p>Live scores, standen, selecties en statistieken via ESPN's publieke NBA-feeds. Spelersratings (0–99) worden berekend uit echte seizoensstatistieken. Fan-project, niet gelieerd aan de NBA.</p>
+    </div>
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div id="toasts" class="toasts"></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
