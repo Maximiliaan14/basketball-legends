@@ -1,0 +1,34 @@
+name: NBA-data verversen
+
+on:
+  schedule:
+    - cron: '0 10 * * *'   # elke dag om 10:00 UTC (11:00 NL), alle wedstrijden van de nacht zijn dan klaar
+  workflow_dispatch: {}     # handmatig starten kan ook (Actions -> Run workflow)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: node scripts/update-data.mjs
+      - name: Commit nieuwe data
+        run: |
+          if git diff --quiet -- api img; then echo "Geen wijzigingen"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add api img
+          git commit -m "NBA-data ververst ($(date -u +%Y-%m-%d))"
+          git push

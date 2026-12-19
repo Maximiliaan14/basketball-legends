@@ -1,0 +1,7 @@
+{
+  "name": "basketball-legends-site",
+  "private": true,
+  "type": "module",
+  "scripts": { "update-data": "node scripts/update-data.mjs" },
+  "dependencies": { "sharp": "^0.34.0" }
+}
